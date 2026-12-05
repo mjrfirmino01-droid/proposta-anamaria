@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Maria | Design de Sobrancelhas em Rio Branco</title>
+<meta name="description" content="Design de sobrancelhas sem tintura e micropigmentação em Rio Branco, AC, com Ana Maria. Mapeamento facial e mais de 10 anos de experiência.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#F5ECEA;
+    --papel-2:#EEDFDC;
+    --rosewood:#8E2A4F;
+    --fucsia:#C2185B;
+    --tinta:#231419;
+    --grafite:#5E4A51;
+    --linha:#D9C4C3;
+    --display:'Gloock', Georgia, serif;
+    --sans:'Figtree', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--fucsia);outline-offset:3px}
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+  .btn{display:inline-block;background:var(--tinta);color:var(--papel);padding:16px 28px;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:2px;transition:background .2s}
+  .btn:hover{background:var(--rosewood)}
+  .btn.rosa{background:var(--fucsia)}
+  .btn.rosa:hover{background:var(--rosewood)}
+  .link{font-weight:600;color:var(--rosewood);text-underline-offset:4px}
+
+  /* topo */
+  .topo{border-bottom:1px solid var(--tinta)}
+  .topo .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;gap:20px}
+  .logo{font-family:var(--display);font-size:1.45rem;text-decoration:none}
+  .topo nav{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+  .topo nav a{text-decoration:none}
+  .topo nav a:hover{color:var(--fucsia)}
+  @media(max-width:780px){.topo nav{display:none}}
+
+  /* capa */
+  .capa{padding:40px 0 0;overflow:hidden}
+  .capa .wrap{position:relative}
+  .capa h1{font-family:var(--display);font-weight:400;font-size:clamp(4.2rem,15vw,13rem);line-height:.86;letter-spacing:-.035em;position:relative;z-index:2}
+  .capa h1 .l2{display:block;padding-left:18%}
+  .capa-grid{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:28px;align-items:end;margin-top:-6vw}
+  .capa-foto{aspect-ratio:3/4;background:linear-gradient(170deg,#E7C9CF,#C99BAA);position:relative;display:grid;place-items:center;color:#6A3B4C;font-size:.9rem;grid-column:2;z-index:1}
+  .capa-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .capa-txt{padding-bottom:12px}
+  .capa-txt p{font-size:1.08rem;max-width:22em}
+  .capa-txt .btn{margin-top:22px}
+  .chamadas{list-style:none;padding-bottom:12px}
+  .chamadas li{padding:14px 0;border-top:1px solid var(--tinta);font-size:.95rem}
+  .chamadas li b{font-family:var(--display);font-weight:400;font-size:1.6rem;display:block;line-height:1.1}
+  @media(max-width:900px){
+    .capa-grid{grid-template-columns:1fr;margin-top:24px}
+    .capa-foto{grid-column:auto;grid-row:1;max-width:440px}
+    .capa h1 .l2{padding-left:10%}
+  }
+
+  /* faixa */
+  .faixa{background:var(--tinta);color:var(--papel);margin-top:56px;overflow:hidden;white-space:nowrap;padding:16px 0}
+  .faixa div{display:inline-block;font-family:var(--display);font-size:1.5rem;animation:corre 38s linear infinite}
+  .faixa span{color:#E27AA2;margin:0 22px}
+  @keyframes corre{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.faixa div{animation:none}}
+
+  section{padding:110px 0}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;letter-spacing:-.02em}
+  .sub{color:var(--grafite);max-width:34em;margin-top:18px;font-size:1.05rem}
+
+  /* mapeamento interativo */
+  .mapa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .rosto{background:var(--papel-2);aspect-ratio:1;position:relative}
+  .rosto svg{width:100%;height:100%;display:block}
+  .rosto .guia{stroke:var(--grafite);stroke-width:1.2;stroke-dasharray:5 6;opacity:.25;transition:opacity .35s,stroke .35s}
+  .rosto .guia.ativo{opacity:1;stroke:var(--fucsia);stroke-dasharray:none}
+  .rosto .pt{fill:var(--papel);stroke:var(--tinta);stroke-width:1.5;transition:fill .3s}
+  .rosto .pt.ativo{fill:var(--fucsia);stroke:var(--fucsia)}
+  .pontos-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+  .pontos-btn button{font:inherit;font-weight:600;font-size:.92rem;padding:10px 18px;border:1px solid var(--tinta);background:transparent;cursor:pointer;border-radius:2px}
+  .pontos-btn button[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+  .explica{margin-top:22px;min-height:5.2em;font-size:1.05rem;max-width:30em}
+  .explica b{font-family:var(--display);font-weight:400;font-size:1.5rem;display:block;color:var(--rosewood);margin-bottom:4px}
+  @media(max-width:900px){.mapa .wrap{grid-template-columns:1fr;gap:40px}}
+
+  /* serviços */
+  .servicos{background:var(--tinta);color:var(--papel)}
+  .servicos .sub{color:#C9B3BA}
+  .tabela{margin-top:56px;border-top:1px solid #4A3239}
+  .srv{display:grid;grid-template-columns:2fr 3fr 1fr;gap:28px;padding:34px 0;border-bottom:1px solid #4A3239;align-items:baseline}
+  .srv h3{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1}
+  .srv p{color:#C9B3BA}
+  .srv a{justify-self:end;color:#F08DB4;font-weight:600;text-underline-offset:4px}
+  .srv:hover h3{color:#F08DB4}
+  @media(max-width:780px){.srv{grid-template-columns:1fr;gap:8px}.srv a{justify-self:start}}
+
+  /* resultados */
+  .topo-sec{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:48px;padding-bottom:16px;padding-left:max(20px,(100% - 1200px)/2)}
+  .trilho figure{flex:none;width:min(320px,72vw);scroll-snap-align:start}
+  .trilho .img{aspect-ratio:4/5;background:linear-gradient(170deg,#E7C9CF,#D3AEB9);display:grid;place-items:center;color:#6A3B4C;font-size:.85rem;position:relative}
+  .trilho img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .trilho figcaption{font-size:.88rem;color:var(--grafite);margin-top:10px}
+  .depo{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:80px}
+  .depo blockquote{border-top:3px solid var(--fucsia);padding-top:20px;font-size:1.05rem}
+  .depo cite{display:block;margin-top:12px;font-style:normal;font-weight:600;font-size:.9rem}
+  @media(max-width:860px){.depo{grid-template-columns:1fr}}
+
+  /* sobre */
+  .sobre{background:var(--papel-2)}
+  .sobre .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:72px;align-items:center}
+  .sobre .citacao{font-family:var(--display);font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;color:var(--rosewood)}
+  .sobre p{margin-top:18px;max-width:32em}
+  .numeros{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}
+  .numeros b{font-family:var(--display);font-weight:400;font-size:2.6rem;display:block;line-height:1}
+  .numeros span{font-size:.9rem;color:var(--grafite)}
+  @media(max-width:860px){.sobre .wrap{grid-template-columns:1fr;gap:40px}}
+
+  /* agendar */
+  .agendar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+  .passos{list-style:none;counter-reset:s}
+  .passos li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-top:1px solid var(--tinta)}
+  .passos li::before{content:counter(s);font-family:var(--display);font-size:2rem;line-height:1;color:var(--fucsia)}
+  .passos h3{font-size:1.08rem;font-weight:600}
+  .passos p{color:var(--grafite);font-size:.96rem}
+  .regra{margin-top:24px;font-size:.92rem;color:var(--grafite)}
+  .faq details{border-top:1px solid var(--linha)}
+  .faq details:last-child{border-bottom:1px solid var(--linha)}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 36px 20px 0;font-weight:600;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--fucsia);transition:transform .25s}
+  .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  .faq details p{padding:0 0 20px;color:var(--grafite)}
+  @media(max-width:860px){.agendar .wrap{grid-template-columns:1fr;gap:56px}}
+
+  /* rodapé */
+  .fim{background:var(--fucsia);color:#fff;padding:90px 0 40px}
+  .fim h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9}
+  .fim .cols{display:grid;grid-template-columns:1fr 1fr auto;gap:40px;margin-top:56px;align-items:end}
+  .fim address{font-style:normal}
+  .fim .btn{background:#fff;color:var(--fucsia)}
+  .fim .btn:hover{background:var(--tinta);color:#fff}
+  .fim small{display:block;margin-top:64px;opacity:.8;font-size:.84rem}
+  .fim a.l{color:#fff;font-weight:600;text-underline-offset:4px}
+  @media(max-width:860px){.fim .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio">Ana Maria</a>
+    <nav aria-label="Seções">
+      <a href="#metodo">O método</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <a class="btn js-zap" href="#" style="padding:11px 20px;font-size:.88rem">Agendar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="capa" style="padding:40px 0 0">
+    <div class="wrap">
+      <h1>Olhar<span class="l2">único.</span></h1>
+      <div class="capa-grid">
+        <div class="capa-txt">
+          <p>Design de sobrancelhas sem tintura e micropigmentação em Rio Branco. Um desenho feito a partir das medidas do seu rosto, não de uma régua padrão.</p>
+          <a class="btn rosa js-zap" href="#">Agendar pelo WhatsApp</a>
+        </div>
+        <div class="capa-foto">
+          <!-- <img src="ana.jpg" alt="Ana Maria, designer de sobrancelhas"> -->
+          Foto da Ana aqui
+        </div>
+        <ul class="chamadas">
+          <li><b>Desde 2014</b>mais de dez anos de olhar treinado</li>
+          <li><b>Sem tintura</b>valorizando o fio natural</li>
+          <li><b>Espaço Belíssima</b>atendimento em Rio Branco, AC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faixa" aria-hidden="true">
+      <div>Design sem tintura<span>✦</span>Micropigmentação<span>✦</span>Recuperação natural<span>✦</span>Manutenção mensal<span>✦</span>Design sem tintura<span>✦</span>Micropigmentação<span>✦</span>Recuperação natural<span>✦</span>Manutenção mensal<span>✦</span></div>
+    </div>
+  </section>
+
+  <section class="mapa" id="metodo">
+    <div class="wrap">
+      <div class="rosto">
+        <svg viewBox="0 0 400 400" role="img" aria-label="Mapeamento dos três pontos da sobrancelha">
+          <!-- olho e sobrancelha estilizados -->
+          <path d="M120 250 Q200 205 290 248 Q200 280 120 250Z" fill="none" stroke="#231419" stroke-width="1.6"/>
+          <circle cx="205" cy="247" r="19" fill="none" stroke="#231419" stroke-width="1.6"/>
+          <circle cx="205" cy="247" r="7" fill="#231419"/>
+          <path d="M98 190 Q160 140 250 142 Q300 146 330 178" fill="none" stroke="#8E2A4F" stroke-width="13" stroke-linecap="round" opacity=".85"/>
+          <!-- asa do nariz -->
+          <path d="M70 395 Q60 350 82 330" fill="none" stroke="#231419" stroke-width="1.6"/>
+          <!-- guias -->
+          <line class="guia" data-p="0" x1="82" y1="330" x2="98" y2="150"/>
+          <line class="guia" data-p="1" x1="82" y1="330" x2="262" y2="110"/>
+          <line class="guia" data-p="2" x1="82" y1="330" x2="345" y2="160"/>
+          <circle class="pt" data-p="0" cx="98" cy="190" r="8"/>
+          <circle class="pt" data-p="1" cx="250" cy="142" r="8"/>
+          <circle class="pt" data-p="2" cx="330" cy="178" r="8"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Três pontos. Um desenho só seu.</h2>
+        <p class="sub">Antes de tirar qualquer fio, eu meço. A partir da asa do nariz, três linhas mostram onde a sua sobrancelha deve começar, subir e terminar.</p>
+        <div class="pontos-btn" role="group" aria-label="Pontos do mapeamento">
+          <button data-p="0" aria-pressed="true">Início</button>
+          <button data-p="1" aria-pressed="false">Arco</button>
+          <button data-p="2" aria-pressed="false">Final</button>
+        </div>
+        <div class="explica" id="explica" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="wrap">
+      <h2>Serviços</h2>
+      <p class="sub">Todos começam com avaliação e mapeamento. A tabela de valores vai pelo WhatsApp.</p>
+      <div class="tabela">
+        <div class="srv"><h3>Design sem tintura</h3><p>Modelagem personalizada que realça a sobrancelha natural, com acabamento limpo.</p><a class="js-zap" data-msg="Oi, Ana! Quero agendar um design sem tintura." href="#">Agendar</a></div>
+        <div class="srv"><h3>Recuperação natural</h3><p>Para falhas ou fios retirados demais. Acompanhamento até o desenho voltar ao ideal.</p><a class="js-zap" data-msg="Oi, Ana! Quero saber sobre a recuperação natural." href="#">Saber mais</a></div>
+        <div class="srv"><h3>Micropigmentação</h3><p>Fio a fio ou sombreado, para acordar com a sobrancelha pronta.</p><a class="js-zap" data-msg="Oi, Ana! Quero uma avaliação para micropigmentação." href="#">Pedir avaliação</a></div>
+        <div class="srv"><h3>Manutenção</h3><p>O retorno mensal que mantém tudo no lugar.</p><a class="js-zap" data-msg="Oi, Ana! Quero marcar minha manutenção." href="#">Marcar</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados" style="padding-bottom:110px">
+    <div class="wrap topo-sec">
+      <h2>Ela viu uma sobrancelha.<br>Você vê cada fio.</h2>
+      <a class="link" href="https://www.instagram.com/anadsobrancelhasac">Ver mais no Instagram</a>
+    </div>
+    <div class="trilho" tabindex="0" aria-label="Galeria de resultados, role para o lado">
+      <!-- Troque por fotos reais -->
+      <figure><div class="img">Foto de resultado</div><figcaption>Design sem tintura</figcaption></figure>
+      <figure><div class="img">Antes e depois</div><figcaption>Recuperação natural</figcaption></figure>
+      <figure><div class="img">Foto de resultado</div><figcaption>Micropigmentação fio a fio</figcaption></figure>
+      <figure><div class="img">Foto de resultado</div><figcaption>Design sem tintura</figcaption></figure>
+      <figure><div class="img">Foto de resultado</div><figcaption>Manutenção</figcaption></figure>
+    </div>
+    <div class="wrap">
+      <div class="depo">
+        <blockquote>Depoimento real de cliente, dos Feedbacks do Instagram.<cite>Nome da cliente</cite></blockquote>
+        <blockquote>Depoimento real de cliente, dos Feedbacks do Instagram.<cite>Nome da cliente</cite></blockquote>
+        <blockquote>Depoimento real de cliente, dos Feedbacks do Instagram.<cite>Nome da cliente</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <div class="wrap">
+      <div>
+        <p class="citacao" style="margin-top:0">“Eu não desenho sobrancelhas. Eu reconstruo confiança.”</p>
+        <p>Sou a Ana Maria, designer de sobrancelhas e micropigmentadora desde 2014, e fundadora do Espaço Belíssima. Da designer à fashionista, meu trabalho é fazer você se olhar no espelho e se reconhecer.</p>
+        <div class="numeros">
+          <div><b>+10</b><span>anos de profissão</span></div>
+          <div><b>2014</b><span>primeiro atendimento</span></div>
+          <div><b>1x/mês</b><span>manutenção ideal</span></div>
+        </div>
+      </div>
+      <div class="capa-foto" style="grid-column:auto">
+        <!-- <img src="ana-atendendo.jpg" alt="Ana Maria atendendo uma cliente"> -->
+        Foto da Ana atendendo
+      </div>
+    </div>
+  </section>
+
+  <section class="agendar" id="agendar">
+    <div class="wrap">
+      <div>
+        <h2>Como agendar</h2>
+        <ol class="passos" style="margin-top:40px">
+          <li><div><h3>Chame no WhatsApp</h3><p>Escolha o serviço e receba a tabela e os horários livres.</p></div></li>
+          <li><div><h3>Reserve com o sinal</h3><p>30% do valor garantem seu horário e são descontados no dia.</p></div></li>
+          <li><div><h3>Venha sem mexer</h3><p>Deixe os fios crescerem até o atendimento. O resto é comigo.</p></div></li>
+        </ol>
+        <p class="regra">Remarcação ou cancelamento com pelo menos 24 horas de antecedência. Se cancelar, o sinal fica como taxa de reserva.</p>
+      </div>
+      <div class="faq">
+        <h2>Dúvidas</h2>
+        <div style="margin-top:40px">
+          <details><summary>O que é design sem tintura?</summary><p>É a modelagem feita só com a retirada dos fios certos, sem aplicar cor. Fica natural e valoriza o que você já tem.</p></details>
+          <details><summary>De quanto em quanto tempo volto?</summary><p>Uma vez por mês, para manter o desenho e o crescimento no lugar certo.</p></details>
+          <details><summary>Tirei demais em casa. E agora?</summary><p>A recuperação natural resolve. Acompanho o crescimento até o desenho ideal. Só nada de pinça no caminho.</p></details>
+          <details><summary>Cuidados após a micropigmentação?</summary><p>Você recebe tudo por escrito no dia. Principais: não molhar, não coçar e evitar sol e piscina nos primeiros dias.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fim">
+  <div class="wrap">
+    <h2>Seu próximo olhar começa aqui.</h2>
+    <div class="cols">
+      <address><b>Espaço Belíssima</b><br>Travessa Santa Inês, 54, Baixa da Colina<br>Rio Branco, AC, 69909-021<br>Ao lado do Posto Tropical, casa laranja<br><a class="l" href="https://www.google.com/maps/search/?api=1&query=Travessa+Santa+In%C3%AAs+54+Rio+Branco+AC" target="_blank" rel="noopener">Abrir no mapa</a></address>
+      <div><a class="l" href="https://www.instagram.com/anadsobrancelhasac">@anadsobrancelhasac</a><br><a class="l" href="https://www.instagram.com/belissimaa.ac">@belissimaa.ac</a></div>
+      <a class="btn js-zap" href="#">Agendar agora</a>
+    </div>
+    <small>© <span class="ano"></span> Ana Maria, Designer de Sobrancelhas</small>
+  </div>
+</footer>
+
+<script>
+  // ⚠️ Número da Ana: DDI + DDD + número, só dígitos
+  const WHATSAPP = "5568999999999";
+  const MSG = "Oi, Ana! Vim pelo site e quero agendar um horário.";
+  document.querySelectorAll(".js-zap").forEach(a=>{
+    a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(a.dataset.msg||MSG);
+    a.target="_blank";a.rel="noopener";
+  });
+  document.querySelectorAll(".ano").forEach(e=>e.textContent=new Date().getFullYear());
+
+  const textos=[
+    ["Início","Uma linha reta da asa do nariz até o canto interno do olho. É ali que a sobrancelha deve começar, nem antes, nem depois."],
+    ["Arco","A linha passa pela parte externa da íris. Esse é o ponto mais alto, o que dá expressão e levanta o olhar."],
+    ["Final","Da asa do nariz até o canto externo do olho. Aqui a sobrancelha termina, alinhada para alongar o rosto."]
+  ];
+  const botoes=document.querySelectorAll(".pontos-btn button");
+  function ativa(p){
+    botoes.forEach(b=>b.setAttribute("aria-pressed",b.dataset.p==p));
+    document.querySelectorAll(".rosto .guia,.rosto .pt").forEach(el=>el.classList.toggle("ativo",el.dataset.p==p));
+    document.getElementById("explica").innerHTML="<b>"+textos[p][0]+"</b>"+textos[p][1];
+  }
+  botoes.forEach(b=>b.addEventListener("click",()=>ativa(b.dataset.p)));
+  ativa(0);
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:9999;background:rgba(42,22,32,.92);color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:8px 12px;border-radius:10px;max-width:62vw;pointer-events:none">Prévia de proposta para Ana Maria · não é o site oficial</div>
+</body>
+</html>

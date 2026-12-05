@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A1230">
+<title>Agenda Ana Maria · Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vinho:#4A1230;--magenta:#B8206E;--rosa:#F6E3EA;--rosa-2:#FBF2F5;
+    --tinta:#2A1620;--cinza:#7A6670;--linha:#EAD9E0;--branco:#fff;
+    --verde:#2E7D5B;--verde-bg:#E3F3EB;--ambar:#9A6400;--ambar-bg:#FFF2D9;--cinza-bg:#F1ECEE;
+    --serif:'Bodoni Moda',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font-family:var(--sans);color:var(--tinta);background:#E9DCE2;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+
+  /* moldura de celular no computador */
+  .demo{display:flex;gap:48px;align-items:center;padding:32px 20px}
+  .lado-info{max-width:340px}
+  .lado-info h1{font-family:var(--serif);font-weight:500;font-size:2.4rem;line-height:1.05;color:var(--vinho)}
+  .lado-info p{color:var(--cinza);margin-top:14px;line-height:1.6}
+  .lado-info ul{margin-top:18px;padding-left:18px;color:var(--tinta);line-height:1.9;font-size:.95rem}
+  .phone{width:390px;height:812px;background:var(--branco);border-radius:44px;box-shadow:0 0 0 10px #1d1016,0 40px 80px -20px rgba(42,22,32,.5);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  @media(max-width:860px){
+    body{background:var(--branco)}
+    .demo{padding:0;display:block;width:100%}
+    .lado-info{display:none}
+    .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  }
+
+  /* topo do app */
+  .app-top{padding:18px 18px 12px;border-bottom:1px solid var(--linha);background:var(--branco)}
+  .marca{display:flex;align-items:center;justify-content:space-between}
+  .marca b{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--vinho)}
+  .marca small{font-size:.72rem;color:var(--cinza)}
+  .modo{display:grid;grid-template-columns:1fr 1fr;background:var(--rosa-2);border-radius:12px;padding:4px;margin-top:12px}
+  .modo button{border:0;background:transparent;padding:9px;border-radius:9px;font-weight:600;font-size:.88rem;color:var(--cinza);cursor:pointer}
+  .modo button[aria-pressed="true"]{background:var(--branco);color:var(--vinho);box-shadow:0 1px 4px rgba(74,18,48,.12)}
+
+  .tela{flex:1;overflow-y:auto;padding:18px 18px 100px;background:var(--branco)}
+  .tela h2{font-family:var(--serif);font-weight:500;font-size:1.55rem;color:var(--vinho);line-height:1.15}
+  .tela .sub{color:var(--cinza);font-size:.9rem;margin-top:4px}
+  .rotulo{font-size:.8rem;font-weight:700;color:var(--cinza);margin:22px 0 10px}
+
+  /* passos da cliente */
+  .progresso{display:flex;gap:6px;margin-bottom:18px}
+  .progresso i{flex:1;height:4px;border-radius:4px;background:var(--linha)}
+  .progresso i.on{background:var(--magenta)}
+  .voltar{border:0;background:none;color:var(--magenta);font-weight:600;font-size:.9rem;cursor:pointer;margin-bottom:10px;padding:0}
+  .serv{width:100%;text-align:left;border:1.5px solid var(--linha);background:var(--branco);border-radius:16px;padding:16px;margin-top:10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+  .serv:hover{border-color:var(--magenta)}
+  .serv b{display:block;font-size:1rem}
+  .serv span{font-size:.84rem;color:var(--cinza)}
+  .serv .preco{text-align:right;font-weight:700;white-space:nowrap}
+  .serv .preco small{display:block;font-weight:500;color:var(--cinza);font-size:.78rem}
+
+  .dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+  .dia{flex:none;width:58px;border:1.5px solid var(--linha);background:var(--branco);border-radius:14px;padding:10px 0;text-align:center;cursor:pointer}
+  .dia small{display:block;font-size:.72rem;color:var(--cinza)}
+  .dia b{font-size:1.15rem}
+  .dia[aria-pressed="true"]{background:var(--vinho);border-color:var(--vinho);color:#fff}
+  .dia[aria-pressed="true"] small{color:#E9CFDA}
+  .dia:disabled{opacity:.35;cursor:not-allowed}
+  .horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .hora{border:1.5px solid var(--linha);background:var(--branco);border-radius:10px;padding:10px 0;font-weight:600;font-size:.9rem;cursor:pointer}
+  .hora:hover{border-color:var(--magenta);color:var(--magenta)}
+  .vazio{color:var(--cinza);font-size:.9rem;padding:16px;background:var(--rosa-2);border-radius:12px;text-align:center}
+
+  label.campo{display:block;margin-top:14px;font-size:.85rem;font-weight:600}
+  label.campo input,label.campo select,label.campo textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--linha);border-radius:12px;padding:12px;font-size:1rem;background:var(--branco)}
+  label.campo textarea{min-height:70px;resize:vertical}
+  .check{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:.92rem}
+  .check input{width:20px;height:20px;accent-color:var(--magenta)}
+
+  .btn{display:block;width:100%;border:0;background:var(--magenta);color:#fff;font-weight:700;padding:15px;border-radius:14px;margin-top:22px;cursor:pointer;font-size:1rem;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--vinho)}
+  .btn.sec{background:var(--rosa-2);color:var(--vinho)}
+  .btn.sec:hover{background:var(--rosa)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+
+  .resumo{background:var(--rosa-2);border-radius:16px;padding:16px;margin-top:16px}
+  .resumo .l{display:flex;justify-content:space-between;padding:6px 0;font-size:.93rem}
+  .resumo .l span{color:var(--cinza)}
+  .resumo .l.total{border-top:1px solid var(--linha);margin-top:6px;padding-top:12px;font-weight:700}
+  .pix{border:1.5px dashed var(--magenta);border-radius:14px;padding:14px;margin-top:14px;font-size:.9rem}
+  .pix b{color:var(--magenta)}
+  .politica{font-size:.8rem;color:var(--cinza);margin-top:14px;line-height:1.5}
+  .ok-ico{width:64px;height:64px;border-radius:50%;background:var(--verde-bg);display:grid;place-items:center;margin:10px 0 16px}
+
+  /* área da Ana */
+  .tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--branco);border-top:1px solid var(--linha);padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+  .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.72rem;font-weight:600;color:var(--cinza);cursor:pointer;padding:4px;position:relative}
+  .tabs button[aria-current="page"]{color:var(--magenta)}
+  .tabs .bolinha{position:absolute;top:0;right:22%;background:var(--magenta);color:#fff;font-size:.65rem;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+
+  .cards-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .mini{background:var(--rosa-2);border-radius:14px;padding:14px}
+  .mini b{display:block;font-size:1.4rem;color:var(--vinho)}
+  .mini span{font-size:.8rem;color:var(--cinza)}
+  .ag{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--linha);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+  .ag .h{font-weight:700;font-size:.95rem}
+  .ag .h small{display:block;font-weight:500;color:var(--cinza);font-size:.75rem}
+  .ag .n{font-weight:600}
+  .ag .s{font-size:.84rem;color:var(--cinza)}
+  .ag.bloq .n{color:var(--cinza);font-weight:500}
+  .chip{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:5px}
+  .chip.pend{background:var(--ambar-bg);color:var(--ambar)}
+  .chip.conf{background:var(--verde-bg);color:var(--verde)}
+  .chip.feito{background:var(--cinza-bg);color:var(--cinza)}
+  .chip.novo{background:var(--rosa);color:var(--magenta);margin-left:6px}
+  .linha-acoes{display:flex;gap:8px;margin-top:16px}
+  .linha-acoes .btn{margin-top:0}
+
+  .busca{width:100%;border:1.5px solid var(--linha);border-radius:12px;padding:12px;margin-top:14px;font-size:.95rem}
+  .cli{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+  .av{width:42px;height:42px;border-radius:50%;background:var(--rosa);color:var(--vinho);display:grid;place-items:center;font-weight:700;flex:none}
+  .cli .n{font-weight:600}
+  .cli .s{font-size:.82rem;color:var(--cinza)}
+
+  .ret{border:1.5px solid var(--linha);border-radius:16px;padding:14px;margin-top:10px}
+  .ret .top{display:flex;gap:12px;align-items:center}
+  .ret .dias-sem{font-size:.82rem;color:var(--magenta);font-weight:700}
+  .ret a{margin-top:12px;padding:11px;font-size:.9rem}
+
+  .barra{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.88rem}
+  .barra span:first-child{width:130px;flex:none}
+  .barra i{display:block;height:10px;border-radius:6px;background:var(--magenta)}
+  .barra b{font-size:.82rem;color:var(--cinza);font-weight:600}
+
+  /* folha inferior */
+  .veu{position:absolute;inset:0;background:rgba(42,22,32,.4);display:none;z-index:20}
+  .veu.on{display:block}
+  .folha{position:absolute;left:0;right:0;bottom:0;background:var(--branco);border-radius:24px 24px 0 0;padding:10px 18px 28px;max-height:86%;overflow-y:auto;transform:translateY(100%);transition:transform .28s ease;z-index:21}
+  .folha.on{transform:none}
+  .folha .puxador{width:40px;height:4px;border-radius:4px;background:var(--linha);margin:0 auto 14px}
+  .ficha{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.9rem;margin-top:14px}
+  .ficha dt{color:var(--cinza)}
+  .ficha dd{font-weight:600}
+  .hist{font-size:.88rem;margin-top:6px}
+  .hist li{list-style:none;padding:8px 0;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between}
+  .hist li span{color:var(--cinza)}
+  .toast{position:absolute;left:18px;right:18px;bottom:90px;background:var(--tinta);color:#fff;padding:12px 16px;border-radius:12px;font-size:.9rem;opacity:0;transform:translateY(10px);transition:.25s;z-index:30;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.folha,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="lado-info">
+    <h1>Agenda Ana Maria</h1>
+    <p>Demonstração do app de agendamento. Tudo funciona: agende como cliente e depois veja o horário aparecer na agenda da Ana.</p>
+    <ul>
+      <li>Agendamento online em 4 passos</li>
+      <li>Sinal de 30% por Pix</li>
+      <li>Agenda do dia e confirmação de sinal</li>
+      <li>Ficha da cliente com formato de rosto e pigmento</li>
+      <li>Lembrete de manutenção pelo WhatsApp</li>
+      <li>Resumo da semana</li>
+    </ul>
+    <p style="font-size:.85rem">Os nomes, valores e clientes são de exemplo.</p>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="app-top">
+      <div class="marca"><b>Ana Maria</b><small>Designer de Sobrancelhas</small></div>
+      <div class="modo" role="group" aria-label="Modo">
+        <button id="m-cli" aria-pressed="true">Sou cliente</button>
+        <button id="m-ana" aria-pressed="false">Área da Ana</button>
+      </div>
+    </div>
+    <div class="tela" id="tela"></div>
+    <nav class="tabs" id="tabs" hidden aria-label="Área da Ana">
+      <button data-t="agenda" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda<span class="bolinha" id="b-pend" hidden></span></button>
+      <button data-t="clientes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Clientes</button>
+      <button data-t="retornos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Retornos<span class="bolinha" id="b-ret" hidden></span></button>
+      <button data-t="resumo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumo</button>
+    </nav>
+    <div class="veu" id="veu"></div>
+    <div class="folha" id="folha" role="dialog" aria-modal="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</div>
+
+<script>
+/* ========= CONFIGURAÇÃO (troque pelos dados reais) ========= */
+const WHATSAPP_ANA = "5568999999999";
+const PIX = "chave-pix-da-ana@exemplo.com";
+const SERVICOS = [
+  {id:"design", nome:"Design sem tintura", dur:40, preco:50, retorno:30, desc:"Modelagem personalizada"},
+  {id:"manut",  nome:"Manutenção",          dur:30, preco:40, retorno:30, desc:"Para quem já é cliente"},
+  {id:"recup",  nome:"Recuperação natural", dur:40, preco:55, retorno:21, desc:"Plano para falhas e fios finos"},
+  {id:"micro",  nome:"Micropigmentação",    dur:120,preco:450,retorno:40, desc:"Fio a fio ou sombreado, com avaliação"},
+  {id:"retoq",  nome:"Retoque micropigmentação", dur:60, preco:150, retorno:0, desc:"Entre 30 e 40 dias após"}
+];
+const ABRE = 8*60, FECHA = 18*60, PASSO = 30; // 08:00 às 18:00, segunda a sábado
+/* ========================================================== */
+
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const dia = n => { const d=new Date(hoje); d.setDate(d.getDate()+n); return d; };
+const chave = d => d.toISOString().slice(0,10);
+const fmtH = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const real = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const semana = ["dom","seg","ter","qua","qui","sex","sáb"];
+const servico = id => SERVICOS.find(s=>s.id===id);
+const iniciais = n => n.split(" ").map(p=>p[0]).slice(0,2).join("").toUpperCase();
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const zap = (num,msg) => "https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+
+/* dados de exemplo */
+let clientes = [
+  {id:1,nome:"Juliana Souza",fone:"5568900000001",rosto:"Oval",tecnica:"Design sem tintura",pigmento:"-",obs:"Prefere arco suave",ult:-29},
+  {id:2,nome:"Mariana Lima",fone:"5568900000002",rosto:"Redondo",tecnica:"Micropigmentação fio a fio",pigmento:"Castanho médio",obs:"Pele sensível, testar antes",ult:-12},
+  {id:3,nome:"Camila Rocha",fone:"5568900000003",rosto:"Coração",tecnica:"Recuperação natural",pigmento:"-",obs:"Tirava muito em casa. 3ª sessão do plano",ult:-24},
+  {id:4,nome:"Bianca Alves",fone:"5568900000004",rosto:"Quadrado",tecnica:"Design sem tintura",pigmento:"-",obs:"",ult:-41},
+  {id:5,nome:"Larissa Melo",fone:"5568900000005",rosto:"Alongado",tecnica:"Micropigmentação sombreada",pigmento:"Café",obs:"Gosta de sobrancelha mais reta",ult:-35},
+  {id:6,nome:"Fernanda Dias",fone:"5568900000006",rosto:"Oval",tecnica:"Design sem tintura",pigmento:"-",obs:"",ult:-6},
+  {id:7,nome:"Patrícia Nunes",fone:"5568900000007",rosto:"Redondo",tecnica:"Design sem tintura",pigmento:"-",obs:"Fios bem claros nas pontas"},
+  {id:8,nome:"Renata Costa",fone:"5568900000008",rosto:"Oval",tecnica:"Design sem tintura",pigmento:"-",obs:""}
+];
+let ags = [
+  {id:1,cli:1,serv:"manut",d:0,ini:9*60,st:"conf"},
+  {id:2,cli:3,serv:"recup",d:0,ini:10*60,st:"conf"},
+  {id:3,cli:5,serv:"retoq",d:0,ini:14*60,st:"pend"},
+  {id:4,cli:4,serv:"design",d:1,ini:8*60+30,st:"pend"},
+  {id:5,cli:2,serv:"micro",d:2,ini:13*60,st:"conf"},
+  {id:6,cli:6,serv:"manut",d:-6,ini:15*60,st:"feito"},
+  {id:7,cli:2,serv:"micro",d:-12,ini:9*60,st:"feito"},
+  {id:8,cli:3,serv:"recup",d:-24,ini:11*60,st:"feito"},
+  {id:9,cli:1,serv:"design",d:-29,ini:16*60,st:"feito"},
+  {id:10,cli:7,serv:"design",d:-33,ini:10*60,st:"feito"},
+  {id:11,cli:8,serv:"manut",d:-27,ini:17*60,st:"feito"}
+];
+let bloqueios = [{d:0,ini:12*60,fim:13*60+30,motivo:"Almoço"}];
+let proxId = 100;
+
+/* estado */
+let modo = "cli", aba = "agenda", diaAna = 0;
+let pedido = {passo:1, serv:null, d:null, ini:null, nome:"", fone:"", primeira:true};
+
+const tela = document.getElementById("tela");
+const tabs = document.getElementById("tabs");
+
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+
+/* horários livres */
+function ocupado(d,ini,dur){
+  const fim=ini+dur;
+  if(ags.some(a=>a.d===d && a.st!=="cancel" && ini<a.ini+servico(a.serv).dur && fim>a.ini)) return true;
+  if(bloqueios.some(b=>b.d===d && ini<b.fim && fim>b.ini)) return true;
+  return false;
+}
+function livres(d,dur){
+  const res=[], agora=new Date(), minAgora=agora.getHours()*60+agora.getMinutes();
+  for(let m=ABRE;m+dur<=FECHA;m+=PASSO){
+    if(d===0 && m<=minAgora) continue;
+    if(!ocupado(d,m,dur)) res.push(m);
+  }
+  return res;
+}
+const aberto = n => dia(n).getDay()!==0;
+
+/* ================= CLIENTE ================= */
+function telaCliente(){
+  const p=pedido, s=p.serv&&servico(p.serv);
+  let h=`<div class="progresso">${[1,2,3,4].map(i=>`<i class="${i<=p.passo?"on":""}"></i>`).join("")}</div>`;
+  if(p.passo>1 && p.passo<5) h+=`<button class="voltar" data-acao="voltar">‹ Voltar</button>`;
+
+  if(p.passo===1){
+    h+=`<h2>Qual serviço você quer?</h2><p class="sub">Todos começam com uma avaliação do seu rosto.</p>`;
+    h+=SERVICOS.map(x=>`<button class="serv" data-serv="${x.id}"><div><b>${x.nome}</b><span>${x.desc} · ${x.dur} min</span></div><div class="preco">${real(x.preco)}<small>sinal ${real(x.preco*.3)}</small></div></button>`).join("");
+  }
+  if(p.passo===2){
+    h+=`<h2>Escolha o dia e o horário</h2><p class="sub">${s.nome} · ${s.dur} min</p><p class="rotulo">Dia</p><div class="dias">`;
+    for(let i=0;i<14;i++){const d=dia(i);h+=`<button class="dia" data-dia="${i}" aria-pressed="${p.d===i}" ${aberto(i)?"":"disabled"}><small>${i===0?"hoje":semana[d.getDay()]}</small><b>${d.getDate()}</b></button>`}
+    h+=`</div>`;
+    if(p.d!==null){
+      const l=livres(p.d,s.dur);
+      h+=`<p class="rotulo">Horários livres</p>`;
+      h+= l.length?`<div class="horas">${l.map(m=>`<button class="hora" data-hora="${m}">${fmtH(m)}</button>`).join("")}</div>`:`<div class="vazio">Sem horários neste dia. Tente outro.</div>`;
+    }
+  }
+  if(p.passo===3){
+    h+=`<h2>Seus dados</h2><p class="sub">Para a Ana confirmar seu horário.</p>
+      <label class="campo">Nome completo<input id="f-nome" value="${esc(p.nome)}" autocomplete="name"></label>
+      <label class="campo">WhatsApp com DDD<input id="f-fone" value="${esc(p.fone)}" inputmode="tel" autocomplete="tel" placeholder="(68) 9 9999-9999"></label>
+      <label class="check"><input type="checkbox" id="f-prim" ${p.primeira?"checked":""}> É minha primeira vez com a Ana</label>
+      <button class="btn" data-acao="dados">Continuar</button>`;
+  }
+  if(p.passo===4){
+    const d=dia(p.d), sinal=s.preco*.3;
+    h+=`<h2>Confira e reserve</h2>
+      <div class="resumo">
+        <div class="l"><span>Serviço</span><b>${s.nome}</b></div>
+        <div class="l"><span>Data</span><b>${semana[d.getDay()]}, ${d.toLocaleDateString("pt-BR")}</b></div>
+        <div class="l"><span>Horário</span><b>${fmtH(p.ini)}</b></div>
+        <div class="l"><span>Valor</span><b>${real(s.preco)}</b></div>
+        <div class="l total"><span>Sinal para reservar (30%)</span><b>${real(sinal)}</b></div>
+      </div>
+      <div class="pix">Pague o sinal por Pix: <b>${PIX}</b><br>e envie o comprovante para a Ana no WhatsApp.</div>
+      <p class="politica">O sinal é descontado do valor no dia. Remarcações e cancelamentos com pelo menos 24 horas de antecedência. Em caso de cancelamento, o sinal fica como taxa de reserva.</p>
+      <p class="politica"><b>Antes de vir:</b> não mexa na sobrancelha em casa e venha sem maquiagem na região.</p>
+      <button class="btn" data-acao="reservar">Reservar horário</button>`;
+  }
+  if(p.passo===5){
+    const d=dia(p.d);
+    const msg=`Oi, Ana! Acabei de reservar ${s.nome} para ${d.toLocaleDateString("pt-BR")} às ${fmtH(p.ini)}. Segue o comprovante do sinal.`;
+    h+=`<div class="ok-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Horário reservado!</h2>
+      <p class="sub">Falta só enviar o comprovante do sinal. Assim que a Ana confirmar, seu horário fica garantido.</p>
+      <div class="resumo"><div class="l"><span>${s.nome}</span><b>${semana[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} · ${fmtH(p.ini)}</b></div></div>
+      <a class="btn" href="${zap(WHATSAPP_ANA,msg)}" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
+      <button class="btn sec" data-acao="ver-ana">Ver como aparece para a Ana</button>
+      <button class="btn sec" data-acao="novo" style="margin-top:10px">Fazer outro agendamento</button>`;
+  }
+  tela.innerHTML=h;
+}
+
+/* ================= ANA ================= */
+function telaAna(){
+  const pend=ags.filter(a=>a.st==="pend").length;
+  const bp=document.getElementById("b-pend"); bp.hidden=!pend; bp.textContent=pend;
+  const rets=retornos(); const br=document.getElementById("b-ret"); br.hidden=!rets.length; br.textContent=rets.length;
+  tabs.querySelectorAll("button").forEach(b=>b.dataset.t===aba?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  ({agenda:abaAgenda,clientes:abaClientes,retornos:abaRetornos,resumo:abaResumo})[aba]();
+}
+
+function abaAgenda(){
+  const d=dia(diaAna);
+  const doDia=ags.filter(a=>a.d===diaAna && a.st!=="cancel").map(a=>({...a,tipo:"ag"}))
+    .concat(bloqueios.filter(b=>b.d===diaAna).map(b=>({...b,tipo:"bl"})))
+    .sort((a,b)=>a.ini-b.ini);
+  const receita=ags.filter(a=>a.d===diaAna && a.st!=="cancel").reduce((t,a)=>t+servico(a.serv).preco,0);
+  let h=`<h2>${diaAna===0?"Hoje":diaAna===1?"Amanhã":semana[d.getDay()]+", "+d.getDate()}</h2><p class="sub">${d.toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}</p>
+    <div class="dias" style="margin-top:14px">`;
+  for(let i=-1;i<10;i++){const x=dia(i);h+=`<button class="dia" data-diaana="${i}" aria-pressed="${diaAna===i}" ${aberto(i)?"":"disabled"}><small>${i===0?"hoje":semana[x.getDay()]}</small><b>${x.getDate()}</b></button>`}
+  h+=`</div><div class="cards-mini"><div class="mini"><b>${doDia.filter(x=>x.tipo==="ag").length}</b><span>atendimentos</span></div><div class="mini"><b>${real(receita)}</b><span>previsto no dia</span></div></div>
+    <p class="rotulo">Agenda</p>`;
+  if(!doDia.length) h+=`<div class="vazio">Nenhum horário marcado. Dia livre para agendamentos.</div>`;
+  h+=doDia.map(x=>{
+    if(x.tipo==="bl") return `<div class="ag bloq"><div class="h">${fmtH(x.ini)}<small>${fmtH(x.fim)}</small></div><div><div class="n">Bloqueado · ${esc(x.motivo)}</div></div></div>`;
+    const c=clientes.find(c=>c.id===x.cli), s=servico(x.serv);
+    const chip=x.st==="pend"?`<span class="chip pend">Aguardando sinal</span>`:x.st==="conf"?`<span class="chip conf">Sinal pago</span>`:`<span class="chip feito">Concluído</span>`;
+    return `<button class="ag" data-ag="${x.id}"><div class="h">${fmtH(x.ini)}<small>${s.dur} min</small></div><div><div class="n">${esc(c.nome)}${x.novo?`<span class="chip novo">Novo</span>`:""}</div><div class="s">${s.nome}</div>${chip}</div></button>`;
+  }).join("");
+  h+=`<button class="btn sec" data-acao="bloquear">Bloquear horário</button>`;
+  tela.innerHTML=h;
+}
+
+function abaClientes(filtro=""){
+  const f=filtro.toLowerCase();
+  const lista=clientes.filter(c=>c.nome.toLowerCase().includes(f)).sort((a,b)=>a.nome.localeCompare(b.nome));
+  tela.innerHTML=`<h2>Clientes</h2><p class="sub">${clientes.length} clientes com ficha</p>
+    <input class="busca" id="busca" placeholder="Buscar cliente" value="${esc(filtro)}" aria-label="Buscar cliente">
+    <div id="lista-cli">${lista.map(c=>`<button class="cli" data-cli="${c.id}"><span class="av">${iniciais(c.nome)}</span><div><div class="n">${esc(c.nome)}</div><div class="s">${esc(c.tecnica)} · rosto ${esc(c.rosto.toLowerCase())}</div></div></button>`).join("")}</div>`;
+  const b=document.getElementById("busca");
+  b.oninput=()=>{const pos=b.selectionStart;abaClientes(b.value);const nb=document.getElementById("busca");nb.focus();nb.setSelectionRange(pos,pos)};
+}
+
+function retornos(){
+  return clientes.map(c=>{
+    const ult=ags.filter(a=>a.cli===c.id && a.st==="feito").sort((a,b)=>b.d-a.d)[0];
+    const futuro=ags.some(a=>a.cli===c.id && a.d>=0 && a.st!=="cancel" && a.st!=="feito");
+    if(!ult||futuro) return null;
+    const s=servico(ult.serv), dias=-ult.d;
+    return s.retorno && dias>=s.retorno-5 ? {c,s,dias} : null;
+  }).filter(Boolean).sort((a,b)=>b.dias-a.dias);
+}
+function abaRetornos(){
+  const r=retornos();
+  let h=`<h2>Retornos</h2><p class="sub">Clientes no prazo de manutenção e sem horário marcado.</p>`;
+  if(!r.length) h+=`<div class="vazio" style="margin-top:16px">Ninguém precisando de retorno agora.</div>`;
+  h+=r.map(({c,s,dias})=>{
+    const msg=`Oi, ${c.nome.split(" ")[0]}! Aqui é a Ana 💕 Já faz ${dias} dias do seu ${s.nome.toLowerCase()}. Bora agendar a manutenção pra manter o desenho em dia?`;
+    return `<div class="ret"><div class="top"><span class="av">${iniciais(c.nome)}</span><div><div style="font-weight:600">${esc(c.nome)}</div><div class="dias-sem">${dias} dias desde ${s.nome.toLowerCase()}</div></div></div>
+      <a class="btn" href="${zap(c.fone,msg)}" target="_blank" rel="noopener">Enviar lembrete no WhatsApp</a></div>`;
+  }).join("");
+  tela.innerHTML=h;
+}
+
+function abaResumo(){
+  const sem=ags.filter(a=>a.d>=0 && a.d<7 && a.st!=="cancel");
+  const prev=sem.reduce((t,a)=>t+servico(a.serv).preco,0);
+  const sinais=ags.filter(a=>a.st==="pend");
+  const feitos30=ags.filter(a=>a.st==="feito" && a.d>=-30);
+  const fat30=feitos30.reduce((t,a)=>t+servico(a.serv).preco,0);
+  const cont={}; ags.filter(a=>a.st!=="cancel").forEach(a=>cont[a.serv]=(cont[a.serv]||0)+1);
+  const max=Math.max(...Object.values(cont));
+  tela.innerHTML=`<h2>Resumo</h2><p class="sub">Próximos 7 dias e últimos 30 dias</p>
+    <div class="cards-mini">
+      <div class="mini"><b>${sem.length}</b><span>agendados na semana</span></div>
+      <div class="mini"><b>${real(prev)}</b><span>previsto na semana</span></div>
+      <div class="mini"><b>${sinais.length}</b><span>sinais pendentes</span></div>
+      <div class="mini"><b>${real(fat30)}</b><span>atendido em 30 dias</span></div>
+    </div>
+    <p class="rotulo">Serviços mais procurados</p>
+    ${Object.entries(cont).sort((a,b)=>b[1]-a[1]).map(([id,n])=>`<div class="barra"><span>${servico(id).nome}</span><i style="width:${Math.round(n/max*120)}px"></i><b>${n}</b></div>`).join("")}`;
+}
+
+/* folhas */
+const veu=document.getElementById("veu"), folha=document.getElementById("folha");
+function abreFolha(html){folha.innerHTML=`<div class="puxador"></div>`+html;veu.classList.add("on");folha.classList.add("on");setTimeout(()=>folha.querySelector("button,input,select")?.focus({preventScroll:true}),50)}
+function fechaFolha(){veu.classList.remove("on");folha.classList.remove("on")}
+veu.onclick=fechaFolha;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fechaFolha()});
+
+function folhaAgendamento(id){
+  const a=ags.find(x=>x.id===id), c=clientes.find(x=>x.id===a.cli), s=servico(a.serv), d=dia(a.d);
+  const msg=`Oi, ${c.nome.split(" ")[0]}! Passando pra lembrar do seu horário: ${s.nome}, ${d.toLocaleDateString("pt-BR")} às ${fmtH(a.ini)}. Lembre de não mexer na sobrancelha! 💕`;
+  abreFolha(`<h2>${esc(c.nome)}</h2><p class="sub">${s.nome} · ${semana[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} às ${fmtH(a.ini)}</p>
+    <div class="resumo"><div class="l"><span>Valor</span><b>${real(s.preco)}</b></div><div class="l"><span>Sinal (30%)</span><b>${real(s.preco*.3)} ${a.st==="pend"?"· pendente":"· pago"}</b></div><div class="l"><span>Restante no dia</span><b>${real(s.preco*.7)}</b></div></div>
+    ${a.st==="pend"?`<button class="btn" data-acao="conf-sinal" data-id="${a.id}">Confirmar sinal recebido</button>`:""}
+    ${a.st==="conf"?`<button class="btn" data-acao="concluir" data-id="${a.id}">Marcar como concluído</button>`:""}
+    <a class="btn sec" href="${zap(c.fone,msg)}" target="_blank" rel="noopener">Lembrar cliente no WhatsApp</a>
+    <div class="linha-acoes"><button class="btn sec" data-acao="ficha" data-id="${c.id}">Ver ficha</button>${a.st!=="feito"?`<button class="btn sec" data-acao="cancelar" data-id="${a.id}">Cancelar</button>`:""}</div>`);
+}
+function folhaFicha(id){
+  const c=clientes.find(x=>x.id===id);
+  const hist=ags.filter(a=>a.cli===id && a.st!=="cancel").sort((a,b)=>b.d-a.d);
+  abreFolha(`<div style="display:flex;gap:12px;align-items:center"><span class="av" style="width:52px;height:52px;font-size:1.1rem">${iniciais(c.nome)}</span><div><h2 style="font-size:1.35rem">${esc(c.nome)}</h2><p class="sub" style="margin:0">Ficha da cliente</p></div></div>
+    <dl class="ficha"><dt>Formato do rosto</dt><dd>${esc(c.rosto)}</dd><dt>Técnica</dt><dd>${esc(c.tecnica)}</dd><dt>Pigmento</dt><dd>${esc(c.pigmento)}</dd><dt>Observações</dt><dd>${esc(c.obs||"Nenhuma")}</dd></dl>
+    <p class="rotulo">Histórico</p><ul class="hist">${hist.map(a=>{const d=dia(a.d);return `<li>${servico(a.serv).nome}<span>${d.toLocaleDateString("pt-BR")}</span></li>`}).join("")}</ul>
+    <button class="btn sec" data-acao="editar-ficha" data-id="${c.id}">Editar ficha</button>`);
+}
+function folhaEditar(id){
+  const c=clientes.find(x=>x.id===id);
+  const op=(arr,v)=>arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("");
+  abreFolha(`<h2>Editar ficha</h2><p class="sub">${esc(c.nome)}</p>
+    <label class="campo">Formato do rosto<select id="e-rosto">${op(["Oval","Redondo","Quadrado","Coração","Alongado","A definir"],c.rosto)}</select></label>
+    <label class="campo">Técnica<select id="e-tec">${op(["Design sem tintura","Recuperação natural","Micropigmentação fio a fio","Micropigmentação sombreada"],c.tecnica)}</select></label>
+    <label class="campo">Pigmento<select id="e-pig">${op(["-","Loiro escuro","Castanho claro","Castanho médio","Castanho escuro","Café","Grafite"],c.pigmento)}</select></label>
+    <label class="campo">Observações<textarea id="e-obs">${esc(c.obs)}</textarea></label>
+    <button class="btn" data-acao="salvar-ficha" data-id="${c.id}">Salvar ficha</button>`);
+}
+function folhaBloqueio(){
+  const ops=[];for(let m=ABRE;m<FECHA;m+=PASSO)ops.push(`<option value="${m}">${fmtH(m)}</option>`);
+  abreFolha(`<h2>Bloquear horário</h2><p class="sub">${dia(diaAna).toLocaleDateString("pt-BR")}</p>
+    <label class="campo">Início<select id="bl-ini">${ops.join("")}</select></label>
+    <label class="campo">Fim<select id="bl-fim">${ops.slice(1).join("")}<option value="${FECHA}">${fmtH(FECHA)}</option></select></label>
+    <label class="campo">Motivo<input id="bl-mot" placeholder="Ex.: almoço, curso, compromisso"></label>
+    <button class="btn" data-acao="salvar-bloq">Bloquear</button>`);
+}
+
+/* ================= EVENTOS ================= */
+function render(){ if(modo==="cli"){tabs.hidden=true;telaCliente()} else {tabs.hidden=false;telaAna()} tela.scrollTop=0 }
+
+function setModo(m){modo=m;document.getElementById("m-cli").setAttribute("aria-pressed",m==="cli");document.getElementById("m-ana").setAttribute("aria-pressed",m==="ana");render()}
+document.getElementById("m-cli").onclick=()=>setModo("cli");
+document.getElementById("m-ana").onclick=()=>setModo("ana");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;aba=b.dataset.t;tabs.querySelectorAll("button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");render()});
+
+document.getElementById("phone").addEventListener("click",e=>{
+  const t=e.target.closest("[data-serv],[data-dia],[data-hora],[data-acao],[data-diaana],[data-ag],[data-cli]");
+  if(!t) return;
+  const p=pedido, ds=t.dataset;
+  if(ds.serv){p.serv=ds.serv;p.d=null;p.passo=2;return render()}
+  if(ds.dia!==undefined){p.d=+ds.dia;telaCliente();return}
+  if(ds.hora){p.ini=+ds.hora;p.passo=3;return render()}
+  if(ds.diaana!==undefined){diaAna=+ds.diaana;return abaAgenda()}
+  if(ds.ag){return folhaAgendamento(+ds.ag)}
+  if(ds.cli){return folhaFicha(+ds.cli)}
+  const id=+ds.id;
+  switch(ds.acao){
+    case "voltar": p.passo--; render(); break;
+    case "dados":{
+      const nome=document.getElementById("f-nome").value.trim(), fone=document.getElementById("f-fone").value.replace(/\D/g,"");
+      p.nome=nome;p.fone=fone;p.primeira=document.getElementById("f-prim").checked;
+      if(nome.length<3){toast("Digite seu nome completo");return}
+      if(fone.length<10){toast("Digite o WhatsApp com DDD");return}
+      p.passo=4;render();break;}
+    case "reservar":{
+      const s=servico(p.serv);
+      if(ocupado(p.d,p.ini,s.dur)){toast("Esse horário acabou de ser ocupado. Escolha outro.");p.passo=2;render();break}
+      let c=clientes.find(x=>x.fone.endsWith(p.fone));
+      if(!c){c={id:proxId++,nome:p.nome,fone:"55"+p.fone,rosto:"A definir",tecnica:s.nome,pigmento:"-",obs:p.primeira?"Primeira vez":""};clientes.push(c)}
+      ags.push({id:proxId++,cli:c.id,serv:p.serv,d:p.d,ini:p.ini,st:"pend",novo:true});
+      p.passo=5;render();break;}
+    case "ver-ana": diaAna=p.d; aba="agenda"; setModo("ana"); break;
+    case "novo": pedido={passo:1,serv:null,d:null,ini:null,nome:"",fone:"",primeira:true}; render(); break;
+    case "bloquear": folhaBloqueio(); break;
+    case "salvar-bloq":{
+      const ini=+document.getElementById("bl-ini").value, fim=+document.getElementById("bl-fim").value;
+      if(fim<=ini){toast("O fim precisa ser depois do início");return}
+      bloqueios.push({d:diaAna,ini,fim,motivo:document.getElementById("bl-mot").value.trim()||"Compromisso"});
+      fechaFolha();render();toast("Horário bloqueado");break;}
+    case "conf-sinal": ags.find(a=>a.id===id).st="conf"; fechaFolha(); render(); toast("Sinal confirmado"); break;
+    case "concluir": {const a=ags.find(a=>a.id===id); a.st="feito"; fechaFolha(); render(); toast("Atendimento concluído"); break;}
+    case "cancelar": ags.find(a=>a.id===id).st="cancel"; fechaFolha(); render(); toast("Agendamento cancelado"); break;
+    case "ficha": folhaFicha(id); break;
+    case "editar-ficha": folhaEditar(id); break;
+    case "salvar-ficha":{
+      const c=clientes.find(x=>x.id===id);
+      c.rosto=document.getElementById("e-rosto").value;c.tecnica=document.getElementById("e-tec").value;
+      c.pigmento=document.getElementById("e-pig").value;c.obs=document.getElementById("e-obs").value.trim();
+      folhaFicha(id);toast("Ficha salva");if(aba==="clientes")abaClientes();break;}
+  }
+});
+
+render();
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:9999;background:rgba(42,22,32,.92);color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:8px 12px;border-radius:10px;max-width:62vw;pointer-events:none">Prévia de proposta para Ana Maria · não é o site oficial</div>
+</body>
+</html>
